@@ -1,0 +1,111 @@
+/* 🎰 Enhanced Color Game CSS – Premium casino look */
+
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at top, #1a2a3a, #0d1520, #000);
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ✨ Frosted Glass Container */
+.container {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  border-radius: 25px;
+  padding: 45px;
+  width: 520px;
+  max-width: 90%;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.45), inset 0 0 18px rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  animation: containerFloat 4s ease-in-out infinite alternate;
+  display: flex;
+  flex-direction: column;
+  gap: 30px; /* spacing between sections */
+}
+
+/* Title */
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  color: #00d4ff;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+  letter-spacing: 1px;
+}
+
+.screen {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.color-btn {
+  padding: 15px 28px;
+  border-radius: 15px;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: 0.25s;
+  perspective: 200px;
+  font-weight: 600;
+  transform-style: preserve-3d;
+  position: relative;
+  overflow: hidden;
+}
+
+.color-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  filter: blur(20px);
+  opacity: 0.5;
+  z-index: -1;
+}
+
+.red { background: linear-gradient(145deg, #ff3b3b, #b30000); box-shadow: 0 0 18px rgba(255, 0, 0, 0.6); }
+.green { background: linear-gradient(145deg, #0aff61, #008f3c); box-shadow: 0 0 18px rgba(0, 255, 100, 0.6); }
+.violet { background: linear-gradient(145deg, #c800ff, #5b0096); box-shadow: 0 0 18px rgba(200, 0, 255, 0.6); }
+
+.color-btn:hover { transform: scale(1.12) rotateX(10deg); box-shadow: 0 0 25px #00eaff; }
+.color-btn.active { transform: scale(1.15); box-shadow: 0 0 35px #ffffff; filter: brightness(1.2); }
+
+h2 { margin-top: 20px; font-size: 1.4rem; text-shadow: 0 0 8px rgba(255, 255, 255, 0.3); animation: pulseTimer 1s infinite; }
+@keyframes pulseTimer { 0%, 100% { opacity: 0.8; } 50% { opacity: 1; } }
+
+.start-btn { padding: 12px 30px; font-size: 1.2rem; border-radius: 12px; border: none; cursor: pointer; background: linear-gradient(45deg, #007bff, #00d4ff); color: #fff; transition: 0.3s; box-shadow: 0 0 15px rgba(0, 212, 255, 0.5); }
+.start-btn:hover { transform: scale(1.07); box-shadow: 0 0 20px rgba(0, 212, 255, 0.8); }
+
+/* Scoreboard & History Sections */
+.scoreboard {
+  padding: 20px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.18);
+}
+
+/* Separate each scoreboard/history visually */
+.scoreboard + .scoreboard {
+  margin-top: 20px;
+}
+
+/* Scrollable history if too long */
+.scoreboard ul {
+  max-height: 150px;
+  overflow-y: auto;
+  padding-left: 15px;
+  margin: 5px 0 0 0;
+}
+
+.scoreboard ul li { margin-bottom: 6px; }
+
+/* Optional: smooth scroll for history */
+.scoreboard ul::-webkit-scrollbar { width: 6px; }
+.scoreboard ul::-webkit-scrollbar-thumb { background: rgba(0, 212, 255, 0.5); border-radius: 3px; }
